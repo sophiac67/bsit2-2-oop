@@ -1,0 +1,25 @@
+package semifinal;
+
+/**
+ * Tricycle - a child of Ride that ALSO gives a student discount.
+ *
+ * Fare: PHP 20.00 for the first 2 km, then PHP 8.00 per extra km.
+ * Students get 20% off.
+ */
+// TODO 4 (4 pts): Complete the class header so Tricycle
+//   EXTENDS Ride and IMPLEMENTS StudentDiscount.
+//   (Look at the first line of Jeepney.java.)
+public class Tricycle /* TODO 4: write extends ... implements ... here */ {
+
+    // GIVEN: constructor
+    public Tricycle(String passenger, double km) {
+        super(passenger, km);
+    }
+
+    // TODO 5 (8 pts): Override THREE methods. Put @Override above each.
+    //   a) fare()           - if getKm() <= 2 return 20.00,
+    //                         otherwise 20.00 + (getKm() - 2) * 8.00
+    //   b) vehicle()        - return "Tricycle"
+    //   c) discountedFare() - return fare() * 0.80
+    // >>> write your code here <<<
+}
