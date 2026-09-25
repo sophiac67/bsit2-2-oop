@@ -19,14 +19,23 @@ public abstract class Ride {
     }
 
     // GIVEN: getters
-    public int getId()           { return id; }
-    public String getPassenger() { return passenger; }
-    public double getKm()        { return km; }
+    public int getId() {
+        return id;
+    }
+
+    public String getPassenger() {
+        return passenger;
+    }
+
+    public double getKm() {
+        return km;
+    }
 
     // TODO 2 (10 pts): Declare TWO abstract methods (no body):
     //   a) fare()    - returns a double
     //   b) vehicle() - returns a String
-    // >>> write your code here <<<
+    public abstract double fare();
+    public abstract String vehicle();
 
     // GIVEN: a finished method every child inherits.
     // It calls vehicle() and fare() - Java runs the CHILD's version.
@@ -43,5 +52,8 @@ public abstract class Ride {
     //   parameter: String note. Inside it:
     //     1. call printTicket();   (the version above)
     //     2. print "  Note           : " + note
-    // >>> write your code here <<<
+    public void printTicket(String note) {
+        printTicket();
+        System.out.println("  Note           : "+note);
+    }
 }

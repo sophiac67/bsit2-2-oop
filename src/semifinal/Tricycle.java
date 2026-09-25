@@ -9,7 +9,7 @@ package semifinal;
 // TODO 4 (4 pts): Complete the class header so Tricycle
 //   EXTENDS Ride and IMPLEMENTS StudentDiscount.
 //   (Look at the first line of Jeepney.java.)
-public class Tricycle /* TODO 4: write extends ... implements ... here */ {
+public class Tricycle extends Ride implements StudentDiscount {
 
     // GIVEN: constructor
     public Tricycle(String passenger, double km) {
@@ -21,5 +21,22 @@ public class Tricycle /* TODO 4: write extends ... implements ... here */ {
     //                         otherwise 20.00 + (getKm() - 2) * 8.00
     //   b) vehicle()        - return "Tricycle"
     //   c) discountedFare() - return fare() * 0.80
-    // >>> write your code here <<<
+    @Override
+    public double fare(){
+        if (getKm() <= 2){
+            return 20.00;
+        } else {
+            return 20.00 + (getKm() - 2) * 8.00;
+        }
+    }
+
+    @Override
+    public String vehicle(){
+        return "Tricycle";
+    }
+
+    @Override
+    public double discountedFare(){
+        return fare() * 0.80;
+    }
 }
