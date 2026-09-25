@@ -31,7 +31,9 @@ public class RideManager {
     //   Use a for-each loop over rides: for (Ride r : rides)
     //   and call r.printTicket() - no if/else, no type checking.
     public void showAllTickets() {
-        // >>> write your code here <<<
+        for (Ride r : rides) {
+            r.printTicket();
+        }
     }
 
     // TODO 9 (10 pts): Print student discounts ONLY for rides that
@@ -42,15 +44,24 @@ public class RideManager {
     //     3. downcast: StudentDiscount s = (StudentDiscount) r;
     //     4. call s.printDiscount();
     public void showStudentDiscounts() {
-        // >>> write your code here <<<
+        for (Ride r : rides) {
+            if (r instanceof StudentDiscount) {
+                System.out.println("  " + r.getPassenger() + " (" + r.vehicle() + ")");
+                StudentDiscount s = (StudentDiscount) r;
+                s.printDiscount();
+            }
+        }
     }
 
     // TODO 10 (7 pts): Return the total of all fares.
     //   Start with double total = 0; add r.fare() for every ride,
     //   then return total.
     public double totalSales() {
-        // >>> write your code here <<<
-        return 0;   // TODO 10: replace this line
+        double total = 0;
+        for (Ride r : rides) {
+            total += r.fare();
+        }
+        return total;
     }
 
     // GIVEN
